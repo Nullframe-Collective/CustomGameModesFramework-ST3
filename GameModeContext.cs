@@ -1,33 +1,32 @@
-﻿using Il2Cpp;
+using Il2Cpp;
 using Il2CppFishNet.Managing;
 using Il2CppFishNet.Transporting.Relay;
 
-namespace CustomGameModesFramework
+namespace CustomGameModesFramework;
+
+public sealed class GameModeContext
 {
-    public sealed class GameModeContext
+    public string ModeID { get; }
+    public string BaseMode { get; }
+    public GameModeSettings Settings { get; }
+    public RoomMultiplayerMenu Room { get; }
+    public NetworkManager Network => NetBootstrap.KDJGMPKBLCC?.BAGELCPFEGH;
+    public RelayTransport Relay => NetBootstrap.KDJGMPKBLCC?.DMEPNGDPGAC;
+    public bool IsHost => Relay != null && (Relay.OfflineMode || Relay.IsRoomHost);
+
+    internal GameModeContext(GameModeRegistration registration, GameModeSettings settings, RoomMultiplayerMenu room)
     {
-        public string ModeID { get; }
-        public string BaseMode { get; }
-        public GameModeSettings Settings { get; }
-        public RoomMultiplayerMenu Room { get; }
-        public NetworkManager Network => NetBootstrap.GJDGDIGECJN?.HLNKMGIBPIG;
-        public RelayTransport Relay => NetBootstrap.GJDGDIGECJN?.IHKEAPHEOAL;
-        public bool IsHost => Relay != null && (Relay.OfflineMode || Relay.IsRoomHost);
+        ModeID = registration.Info.ModeID;
+        BaseMode = registration.Info.BaseMode;
+        Settings = settings;
+        Room = room;
+    }
 
-        internal GameModeContext(GameModeRegistration registration, GameModeSettings settings, RoomMultiplayerMenu room)
+    public void SpawnLocalPlayer(string teamName = "")
+    {
+        if (Room)
         {
-            ModeID = registration.Info.ModeID;
-            BaseMode = registration.Info.BaseMode;
-            Settings = settings;
-            Room = room;
-        }
-
-        public void SpawnLocalPlayer(string teamName = "")
-        {
-            if (Room)
-            {
-                Room.SpawnPlayer(teamName);
-            }
+            Room.PGFALJHGEJN(teamName);
         }
     }
 }

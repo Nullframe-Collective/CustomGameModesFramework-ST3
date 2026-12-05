@@ -2,6 +2,8 @@
 
 ## 1. Overview
 
+Custom modes are available only on the NullFrame server group (`S3-NC`). Official and offline lobbies keep the native mode list. Switching groups removes custom entries and stops the active custom runtime; custom mode metadata is rejected before hosting or updating an Official room.
+
 Framework automatically scans loaded assemblies in the `AppDomain`, discovers classes inheriting from `CustomGameMode`, and registers them.
 
 To develop a mode:

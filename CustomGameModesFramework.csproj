@@ -349,6 +349,7 @@
         <Compile Include="ModeRoomData.cs" />
         <Compile Include="GameSettingsIntegration.cs" />
         <Compile Include="GameSettingsPanel.cs" />
+        <Compile Include="LobbyHostHint.cs" />
 		<Content Include="Directory.Build.props" />
 	</ItemGroup>
 	
